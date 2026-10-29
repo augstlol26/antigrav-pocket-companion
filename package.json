@@ -1,0 +1,24 @@
+{
+  "name": "antigrav-pocket-companion",
+  "version": "1.0.0",
+  "description": "Android companion app for Antigravity AI pair programming agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/bridge.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:apk": "node scripts/build-apk.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0",
+    "qrcode-terminal": "^0.12.0",
+    "lottie-web": "^5.12.2"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
+

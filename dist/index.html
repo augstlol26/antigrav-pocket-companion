@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Antigrav Pocket Companion</title>
+  <meta name="description" content="Android companion app for Antigravity AI pair programming agent" />
+  <meta name="theme-color" content="#141C2B" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script type="module" crossorigin src="/assets/index-sG6a-IgW.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DPnVaha7.css">
+</head>
+<body>
+  <div id="app">
+    <!-- TOP APP BAR -->
+    <header class="top-app-bar">
+      <div class="brand-group">
+        <div id="connection-dot" class="status-dot"></div>
+        <div class="brand-text">
+          <h1 class="brand-title">Antigrav Companion</h1>
+          <span id="connection-label" class="brand-status-label">Connecting to PC...</span>
+        </div>
+      </div>
+
+      <div class="app-bar-actions">
+        <!-- Desk Task Badge -->
+        <button id="top-pc-badge" class="pc-status-pill-badge" aria-label="View computer required tasks">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span id="top-pc-badge-text">PC Tasks (0)</span>
+        </button>
+
+        <!-- Sound Mute/Unmute -->
+        <button id="top-sound-btn" class="icon-btn" aria-label="Toggle Sound">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWS -->
+    <main class="main-viewport">
+      <!-- TAB 1: MONITOR VIEW (DEFAULT) -->
+      <section id="view-monitor" class="tab-view active">
+        <!-- Mascot Stage -->
+        <div class="mascot-card-stage">
+          <div id="mascot-mount" class="mascot-container"></div>
+          <div class="mascot-status-pill">
+            <span class="mascot-status-indicator"></span>
+            <span id="mascot-status-text">Working on Android companion...</span>
+          </div>
+          <p id="mascot-thought-text" class="mascot-thought-bubble">Initializing components and building host bridge.</p>
+        </div>
+
+        <!-- Decision Center -->
+        <div id="decision-mount"></div>
+
+        <!-- Emergency Kill-Switch Bar -->
+        <div id="emergency-mount"></div>
+
+        <!-- Live Terminal Feed & Quick Replies -->
+        <div id="terminal-mount"></div>
+      </section>
+
+      <!-- TAB 2: PC-REQUIRED CHECKLIST VIEW -->
+      <section id="view-pc" class="tab-view" style="display: none;">
+        <div id="pc-checklist-mount"></div>
+      </section>
+
+      <!-- TAB 3: SETTINGS & MASCOT CUSTOMIZATION -->
+      <section id="view-settings" class="tab-view" style="display: none;">
+        <div id="settings-mount"></div>
+      </section>
+    </main>
+
+    <!-- MATERIAL 3 BOTTOM NAVIGATION -->
+    <nav class="bottom-nav-bar">
+      <button class="nav-item-btn active" data-nav="monitor">
+        <div class="nav-icon-container">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <span class="nav-label">Monitor</span>
+      </button>
+
+      <button class="nav-item-btn" data-nav="pc">
+        <div class="nav-icon-container">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <span class="nav-label">PC Tasks</span>
+      </button>
+
+      <button class="nav-item-btn" data-nav="settings">
+        <div class="nav-icon-container">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+</body>
+</html>
+
