@@ -6,11 +6,11 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 
-const JDK_PATH = 'Q:\\JDK17_TEMP\\jdk-17.0.12+7';
+const JDK_PATH = 'Q:\\Antigravity\\tools\\JDK17\\jdk-17.0.12+7';
 process.env.JAVA_HOME = JDK_PATH;
 process.env.PATH = `${path.join(JDK_PATH, 'bin')};${process.env.PATH}`;
 
-const ANDROID_SDK = 'Q:\\AndroidSDK';
+const ANDROID_SDK = 'Q:\\Antigravity\\tools\\AndroidSDK';
 const BUILD_TOOLS = path.join(ANDROID_SDK, 'build-tools', '35.0.0');
 const ANDROID_JAR = path.join(ANDROID_SDK, 'platforms', 'android-35', 'android.jar');
 

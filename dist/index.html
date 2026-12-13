@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Antigrav Pocket Companion</title>
-  <meta name="description" content="Android companion app for Antigravity AI pair programming agent" />
-  <meta name="theme-color" content="#141C2B" />
+  <title>Antigrav Companion — Autonomous on Desktop. Supervised in Your Pocket.</title>
+  <meta name="description" content="Autonomous on Desktop. Supervised in Your Pocket. Real-time AI agent telemetry & direct PC execution." />
+  <meta name="theme-color" content="#FAF8F5" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-  <script type="module" crossorigin src="/assets/index-sG6a-IgW.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DPnVaha7.css">
+  <script type="module" crossorigin src="/assets/index-C0LFUdF2.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CJ8b8Ip3.css">
 </head>
 <body>
   <div id="app">
@@ -18,10 +21,7 @@
     <header class="top-app-bar">
       <div class="brand-group">
         <div id="connection-dot" class="status-dot"></div>
-        <div class="brand-text">
-          <h1 class="brand-title">Antigrav Companion</h1>
-          <span id="connection-label" class="brand-status-label">Connecting to PC...</span>
-        </div>
+        <h1 class="brand-title">Antigrav Companion</h1>
       </div>
 
       <div class="app-bar-actions">
@@ -45,33 +45,44 @@
       </div>
     </header>
 
+    <!-- FULL-WIDTH TELEMETRY STRAPLINE (ZERO OVERLAP CAROUSEL) -->
+    <div class="app-sub-bar">
+      <div class="sub-bar-carousel" title="Autonomous on Desktop. Supervised in Your Pocket.">
+        <div class="carousel-track">
+          <span class="carousel-item">Autonomous on Desktop.</span>
+          <span class="carousel-item">Supervised in Your Pocket.</span>
+          <span class="carousel-item">Autonomous on Desktop.</span>
+        </div>
+      </div>
+      <span id="connection-label" class="sub-bar-status">CONNECTING</span>
+    </div>
+
     <!-- MAIN VIEWS -->
     <main class="main-viewport">
-      <!-- TAB 1: MONITOR VIEW (DEFAULT) -->
+      <!-- TAB 1: MONITOR VIEW (OBSERVATION & DECISIONS) -->
       <section id="view-monitor" class="tab-view active">
         <!-- Mascot Stage -->
         <div class="mascot-card-stage">
           <div id="mascot-mount" class="mascot-container"></div>
           <div class="mascot-status-pill">
             <span class="mascot-status-indicator"></span>
-            <span id="mascot-status-text">Working on Android companion...</span>
+            <span id="mascot-status-text">Watching active session...</span>
           </div>
-          <p id="mascot-thought-text" class="mascot-thought-bubble">Initializing components and building host bridge.</p>
+          <p id="mascot-thought-text" class="mascot-thought-bubble">Connected to desktop transcript stream.</p>
         </div>
 
-        <!-- Decision Center -->
+        <!-- Decision Center (Surfaces prompt approvals right under mascot) -->
         <div id="decision-mount"></div>
-
-        <!-- Emergency Kill-Switch Bar -->
-        <div id="emergency-mount"></div>
 
         <!-- Live Terminal Feed & Quick Replies -->
         <div id="terminal-mount"></div>
       </section>
 
-      <!-- TAB 2: PC-REQUIRED CHECKLIST VIEW -->
+      <!-- TAB 2: PC CONTROL & COMMAND DECK VIEW -->
       <section id="view-pc" class="tab-view" style="display: none;">
         <div id="pc-checklist-mount"></div>
+        <!-- Emergency Safety Brake mounted securely inside PC Control -->
+        <div id="emergency-mount"></div>
       </section>
 
       <!-- TAB 3: SETTINGS & MASCOT CUSTOMIZATION -->
@@ -101,7 +112,7 @@
             <line x1="12" y1="17" x2="12" y2="21"/>
           </svg>
         </div>
-        <span class="nav-label">PC Tasks</span>
+        <span class="nav-label">PC Control</span>
       </button>
 
       <button class="nav-item-btn" data-nav="settings">

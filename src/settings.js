@@ -20,6 +20,18 @@ export class SettingsManager {
   render() {
     this.container.innerHTML = `
       <div class="settings-modal-card">
+        <!-- App Identity & Standout Mission -->
+        <div class="settings-identity-card">
+          <div class="identity-badge-row">
+            <span class="identity-tag">ANTIGRAV COMPANION</span>
+            <span class="identity-ver">v1.2</span>
+          </div>
+          <h2 class="identity-strapline">Autonomous on Desktop.<br>Supervised in Your Pocket.</h2>
+          <p class="identity-sub">
+            Real-time pair programming telemetry, 1-tap decision approvals, and direct PC command execution from anywhere in your home.
+          </p>
+        </div>
+
         <div class="settings-header">
           <h2 class="settings-title">Preferences & Mascot Setup</h2>
           <p class="settings-desc">Customize your working mascot and simulation triggers</p>
@@ -68,7 +80,7 @@ export class SettingsManager {
         <div class="settings-section apk-download-section">
           <div class="apk-card">
             <div class="apk-icon-box">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="#38BDF8">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#D36846">
                 <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993s-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993s-.4482.9997-.9993.9997m11.4045-6.02l1.996-3.4572c.1068-.1853.0433-.4225-.142-.5293-.1854-.1068-.4226-.0434-.5294.142l-2.0238 3.5054C15.6888 8.4418 13.9103 8.01 12 8.01c-1.9103 0-3.6888.4418-5.1823 1.2226L4.7939 5.7272c-.1068-.1854-.344-.2488-.5294-.142-.1853.1068-.2488.344-.142.5293l1.996 3.4572C2.6974 11.4939 0 15.1145 0 19.3409h24c0-4.2264-2.6974-7.847-6.1185-9.7695"/>
               </svg>
             </div>

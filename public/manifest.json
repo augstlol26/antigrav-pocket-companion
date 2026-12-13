@@ -1,13 +1,19 @@
 {
   "name": "Antigrav Pocket Companion",
   "short_name": "Antigrav",
-  "description": "Mobile companion for Antigravity AI pair programming agent",
+  "description": "Autonomous on Desktop. Supervised in Your Pocket.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0F17",
-  "theme_color": "#141C2B",
+  "background_color": "#FAF7F2",
+  "theme_color": "#D36846",
   "orientation": "portrait",
   "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/icons/icon-192.png",
       "sizes": "192x192",
@@ -22,4 +28,3 @@
     }
   ]
 }
-

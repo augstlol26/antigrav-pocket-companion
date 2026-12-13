@@ -1,68 +1,138 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141C2B"/>
-      <stop offset="100%" stop-color="#0B0F17"/>
+    <!-- Background Gradient: Deep Architectural Espresso -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#241B16"/>
+      <stop offset="100%" stop-color="#140F0C"/>
     </linearGradient>
-    <linearGradient id="bearBody" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#E2B887"/>
-      <stop offset="100%" stop-color="#B88A58"/>
+
+    <!-- Warm Fur Gradients -->
+    <linearGradient id="bearFurGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DE9D60"/>
+      <stop offset="100%" stop-color="#A56A35"/>
     </linearGradient>
-    <linearGradient id="bearSnout" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFF2D6"/>
-      <stop offset="100%" stop-color="#F5DFB3"/>
+    <linearGradient id="bearEarInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE1BE"/>
+      <stop offset="100%" stop-color="#DDA97E"/>
     </linearGradient>
-    <linearGradient id="headband" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#818CF8"/>
+    <linearGradient id="bearSnoutGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3E0"/>
+      <stop offset="100%" stop-color="#E8CBA3"/>
     </linearGradient>
+
+    <!-- Beacon Copper & Glow -->
+    <linearGradient id="beaconCopper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A65"/>
+      <stop offset="100%" stop-color="#D36846"/>
+    </linearGradient>
+
+    <radialGradient id="screenAmbientGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D36846" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D36846" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Star Glow Filter -->
+    <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
   </defs>
 
-  <!-- Background rounded squircle -->
-  <rect width="512" height="512" rx="128" fill="url(#bg)"/>
-  
-  <!-- Subtle inner border ring -->
-  <rect x="8" y="8" width="496" height="496" rx="120" fill="none" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.25"/>
+  <!-- 1. STRICT SQUARE SOLID BACKGROUND -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
 
-  <!-- Glowing aura behind bear -->
-  <circle cx="256" cy="270" r="160" fill="#38BDF8" fill-opacity="0.12" filter="blur(20px)"/>
+  <!-- 2. ARCHITECTURAL GRID & CORNER CALIBRATION MARKS -->
+  <!-- Subtle technical grid -->
+  <line x1="32" y1="96" x2="480" y2="96" stroke="#3A2A20" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="32" y1="416" x2="480" y2="416" stroke="#3A2A20" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="96" y1="32" x2="96" y2="480" stroke="#3A2A20" stroke-width="1" stroke-dasharray="4 6"/>
+  <line x1="416" y1="32" x2="416" y2="480" stroke="#3A2A20" stroke-width="1" stroke-dasharray="4 6"/>
 
+  <!-- Sharp Outer Copper Frame -->
+  <rect x="16" y="16" width="480" height="480" fill="none" stroke="#D36846" stroke-width="2"/>
+  <rect x="22" y="22" width="468" height="468" fill="none" stroke="#4A3427" stroke-width="1"/>
+
+  <!-- Corner Brackets -->
+  <path d="M 16 48 L 16 16 L 48 16" fill="none" stroke="#FF8A65" stroke-width="4"/>
+  <path d="M 464 16 L 496 16 L 496 48" fill="none" stroke="#FF8A65" stroke-width="4"/>
+  <path d="M 16 464 L 16 496 L 48 496" fill="none" stroke="#FF8A65" stroke-width="4"/>
+  <path d="M 464 496 L 496 496 L 496 464" fill="none" stroke="#FF8A65" stroke-width="4"/>
+
+  <!-- 3. TOP TELEMETRY HUD HEADER -->
+  <text x="36" y="52" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="800" fill="#D36846" letter-spacing="2">AGY // POCKET COMPANION</text>
+  <rect x="456" y="40" width="16" height="16" fill="#15803D" stroke="#4ADE80" stroke-width="1.5"/>
+
+  <!-- 4. AMBIENT SCREEN GLOW -->
+  <circle cx="256" cy="300" r="180" fill="url(#screenAmbientGlow)"/>
+
+  <!-- 5. HERO MASCOT: BARNABY THE OPERATOR BEAR -->
   <!-- Left Ear -->
-  <circle cx="160" cy="180" r="46" fill="url(#bearBody)"/>
-  <circle cx="160" cy="180" r="24" fill="#E89B9B"/>
+  <rect x="156" y="148" width="56" height="56" fill="url(#bearFurGrad)" stroke="#7A481B" stroke-width="2"/>
+  <rect x="168" y="160" width="32" height="32" fill="url(#bearEarInner)"/>
 
   <!-- Right Ear -->
-  <circle cx="352" cy="180" r="46" fill="url(#bearBody)"/>
-  <circle cx="352" cy="180" r="24" fill="#E89B9B"/>
+  <rect x="300" y="148" width="56" height="56" fill="url(#bearFurGrad)" stroke="#7A481B" stroke-width="2"/>
+  <rect x="312" y="160" width="32" height="32" fill="url(#bearEarInner)"/>
 
-  <!-- Headphone Band -->
-  <path d="M 140 210 A 130 130 0 0 1 372 210" fill="none" stroke="url(#headband)" stroke-width="18" stroke-linecap="round"/>
-  <!-- Headphone ear cushions -->
-  <rect x="122" y="195" width="28" height="54" rx="14" fill="#38BDF8"/>
-  <rect x="362" y="195" width="28" height="54" rx="14" fill="#38BDF8"/>
+  <!-- Head Base Block (Architectural Square Bear Head) -->
+  <rect x="168" y="180" width="176" height="152" fill="url(#bearFurGrad)" stroke="#7A481B" stroke-width="3"/>
 
-  <!-- Head -->
-  <circle cx="256" cy="270" r="126" fill="url(#bearBody)"/>
+  <!-- Snout Box -->
+  <rect x="212" y="248" width="88" height="68" fill="url(#bearSnoutGrad)" stroke="#A06E3B" stroke-width="2"/>
+  <!-- Button Nose -->
+  <rect x="240" y="258" width="32" height="20" fill="#2E1808"/>
+  <path d="M 256 278 L 256 294 M 244 294 L 268 294" fill="none" stroke="#2E1808" stroke-width="3" stroke-linecap="square"/>
 
-  <!-- Cute Snout -->
-  <ellipse cx="256" cy="300" rx="58" ry="46" fill="url(#bearSnout)"/>
-  <!-- Nose -->
-  <path d="M 242 284 Q 256 276 270 284 Q 256 304 242 284 Z" fill="#3D2918"/>
-  <!-- Mouth -->
-  <path d="M 256 298 L 256 314 M 244 314 Q 256 324 268 314" fill="none" stroke="#3D2918" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cheeks -->
+  <rect x="182" y="262" width="22" height="14" fill="#D97706" opacity="0.35"/>
+  <rect x="308" y="262" width="22" height="14" fill="#D97706" opacity="0.35"/>
 
-  <!-- Cheeks Blush -->
-  <circle cx="180" cy="296" r="18" fill="#F472B6" fill-opacity="0.45"/>
-  <circle cx="332" cy="296" r="18" fill="#F472B6" fill-opacity="0.45"/>
+  <!-- Eyes: Attentive Square Pupils -->
+  <rect x="204" y="214" width="20" height="20" fill="#1E0E05"/>
+  <rect x="208" y="218" width="6" height="6" fill="#FFFFFF"/>
+  
+  <rect x="288" y="214" width="20" height="20" fill="#1E0E05"/>
+  <rect x="292" y="218" width="6" height="6" fill="#FFFFFF"/>
 
-  <!-- Eyes -->
-  <circle cx="206" cy="250" r="12" fill="#241408"/>
-  <circle cx="210" cy="246" r="4" fill="#FFFFFF"/>
-  <circle cx="306" cy="250" r="12" fill="#241408"/>
-  <circle cx="310" cy="246" r="4" fill="#FFFFFF"/>
+  <!-- Inquisitive Brows -->
+  <rect x="200" y="202" width="28" height="4" fill="#7A481B"/>
+  <rect x="284" y="202" width="28" height="4" fill="#7A481B"/>
 
-  <!-- Glowing Code Spark Badge at bottom -->
-  <rect x="180" y="380" width="152" height="42" rx="21" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
-  <text x="256" y="407" font-family="-apple-system, Roboto, sans-serif" font-weight="800" font-size="20" fill="#38BDF8" text-anchor="middle">&lt; READY &gt;</text>
+  <!-- 6. OPERATOR LAPTOP CONSOLE -->
+  <!-- Laptop Base Plate -->
+  <polygon points="144,380 368,380 396,412 116,412" fill="#2D221A" stroke="#5E4331" stroke-width="2"/>
+
+  <!-- Keyboard Grid Matrix -->
+  <polygon points="160,388 352,388 376,406 136,406" fill="#1A120D" stroke="#3D291C" stroke-width="1"/>
+  <line x1="256" y1="388" x2="256" y2="406" stroke="#4A3427" stroke-width="1"/>
+  <line x1="208" y1="388" x2="196" y2="406" stroke="#4A3427" stroke-width="1"/>
+  <line x1="304" y1="388" x2="316" y2="406" stroke="#4A3427" stroke-width="1"/>
+
+  <!-- Operator Paws on Keyboard -->
+  <rect x="172" y="364" width="40" height="26" fill="url(#bearFurGrad)" stroke="#7A481B" stroke-width="2"/>
+  <rect x="300" y="364" width="40" height="26" fill="url(#bearFurGrad)" stroke="#7A481B" stroke-width="2"/>
+
+  <!-- Back of Laptop Screen Lid -->
+  <polygon points="172,312 340,312 352,380 160,380" fill="#3D2A1F" stroke="#7A563C" stroke-width="2"/>
+
+  <!-- 7. GLOWING ANTIGRAVITY STAR BEACON ON LID -->
+  <g filter="url(#starGlow)">
+    <!-- 4-Point Star Core -->
+    <path d="M 256 326 Q 256 346 276 346 Q 256 346 256 366 Q 256 346 236 346 Q 256 346 256 326 Z" fill="url(#beaconCopper)"/>
+    <!-- Glowing Star Center -->
+    <rect x="252" y="342" width="8" height="8" fill="#FFF2EB"/>
+  </g>
+
+  <!-- 8. COMMAND SIGNALS / TELEMETRY PARTICLES -->
+  <rect x="126" y="260" width="8" height="8" fill="#D36846"/>
+  <rect x="378" y="240" width="8" height="8" fill="#D97706"/>
+  <rect x="140" y="190" width="6" height="6" fill="#15803D"/>
+  <rect x="360" y="180" width="6" height="6" fill="#D36846"/>
+
+  <!-- 9. BOTTOM COMMAND PROMPT STATUS -->
+  <rect x="124" y="440" width="264" height="34" fill="#120E0B" stroke="#4A3427" stroke-width="1.5"/>
+  <text x="140" y="462" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#4ADE80">&gt; RUNNING ON PC</text>
+  <rect x="364" y="450" width="8" height="14" fill="#4ADE80">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
 </svg>
-

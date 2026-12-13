@@ -113,12 +113,12 @@ export class MascotController {
               <stop offset="100%" stop-color="#F2DDAD"/>
             </linearGradient>
             <linearGradient id="screenGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.8"/>
-              <stop offset="100%" stop-color="#0284C7" stop-opacity="0.2"/>
+              <stop offset="0%" stop-color="#D36846" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#A54526" stop-opacity="0.2"/>
             </linearGradient>
             <linearGradient id="screenGlowFace" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#D36846" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#D36846" stop-opacity="0"/>
             </linearGradient>
             <linearGradient id="laptopLid" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#475569"/>
@@ -140,26 +140,26 @@ export class MascotController {
 
           <!-- Sparks / Particles (Active during Working state) -->
           <g class="sparks-layer">
-            <circle class="spark spark-1" cx="110" cy="150" r="3" fill="#38BDF8"/>
+            <circle class="spark spark-1" cx="110" cy="150" r="3" fill="#D36846"/>
             <circle class="spark spark-2" cx="210" cy="145" r="3.5" fill="#FFE5A3"/>
-            <circle class="spark spark-3" cx="130" cy="115" r="2.5" fill="#38BDF8"/>
-            <circle class="spark spark-4" cx="190" cy="120" r="3" fill="#38BDF8"/>
+            <circle class="spark spark-3" cx="130" cy="115" r="2.5" fill="#F59E0B"/>
+            <circle class="spark spark-4" cx="190" cy="120" r="3" fill="#D36846"/>
           </g>
 
           <!-- Confetti Layer (Active during Celebrating state) -->
           <g class="confetti-layer">
-            <rect class="confetti c1" x="100" y="80" width="6" height="12" rx="2" fill="#38BDF8"/>
+            <rect class="confetti c1" x="100" y="80" width="6" height="12" rx="2" fill="#D36846"/>
             <rect class="confetti c2" x="220" y="70" width="7" height="10" rx="2" fill="#F59E0B"/>
-            <rect class="confetti c3" x="160" y="50" width="8" height="8" rx="2" fill="#38BDF8"/>
+            <rect class="confetti c3" x="160" y="50" width="8" height="8" rx="2" fill="#15803D"/>
             <rect class="confetti c4" x="80" y="110" width="6" height="10" rx="2" fill="#F59E0B"/>
-            <rect class="confetti c5" x="240" y="105" width="6" height="12" rx="2" fill="#38BDF8"/>
+            <rect class="confetti c5" x="240" y="105" width="6" height="12" rx="2" fill="#D36846"/>
           </g>
 
           <!-- Sleeping Zzz Layer (Active during Idle state) -->
           <g class="zzz-layer">
-            <text class="zzz z1" x="200" y="100" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#94A3B8">Z</text>
-            <text class="zzz z2" x="220" y="80" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#64748B">Z</text>
-            <text class="zzz z3" x="245" y="55" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#38BDF8">Z</text>
+            <text class="zzz z1" x="200" y="100" font-family="system-ui, sans-serif" font-weight="800" font-size="18" fill="#B5A496">Z</text>
+            <text class="zzz z2" x="220" y="80" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#8C7A6D">Z</text>
+            <text class="zzz z3" x="245" y="55" font-family="system-ui, sans-serif" font-weight="800" font-size="30" fill="#D36846">Z</text>
           </g>
 
           <!-- Bear Main Group -->
@@ -215,9 +215,6 @@ export class MascotController {
                 <path d="M 133 118 Q 139 114 145 119" fill="none" stroke="rgba(100, 70, 40, 0.7)" stroke-width="2.5" stroke-linecap="round"/>
                 <path d="M 175 119 Q 181 114 187 118" fill="none" stroke="rgba(100, 70, 40, 0.7)" stroke-width="2.5" stroke-linecap="round"/>
               </g>
-
-              <!-- Cyan Headband / Developer Visor -->
-              <path d="M 116 118 Q 160 110 204 118" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
             </g>
 
             <!-- Paws & Arms -->
@@ -244,9 +241,9 @@ export class MascotController {
               <!-- Sleek metallic bevel on top edge of laptop lid -->
               <path d="M 125 178 L 195 178" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
 
-              <!-- Glowing Antigravity Star Logo on back of lid (beaming toward viewer) -->
+              <!-- Antigravity Star Logo on back of lid -->
               <g class="laptop-lid-logo" filter="url(#glowFilter)">
-                <path d="M 160 193 Q 160 199 166 199 Q 160 199 160 205 Q 160 199 154 199 Q 160 199 160 193 Z" fill="#38BDF8"/>
+                <path d="M 160 193 Q 160 199 166 199 Q 160 199 160 205 Q 160 199 154 199 Q 160 199 160 193 Z" fill="#D36846"/>
                 <circle cx="160" cy="199" r="1.8" fill="#FFFFFF"/>
               </g>
 

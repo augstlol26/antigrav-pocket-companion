@@ -1,6 +1,7 @@
 // src/main.js - Antigrav Pocket Companion Main App Controller
 
 import { MascotController } from './mascot.js';
+import { SessionTaskController } from './sessionTaskControl.js';
 import { DecisionCenter } from './decisions.js';
 import { PCChecklistManager } from './pcChecklist.js';
 import { EmergencyHaltController } from './emergency.js';
@@ -57,16 +58,31 @@ class AntigravCompanionApp {
       }
     });
 
+    // 1b. Session Watcher & Task Dispatcher
+    this.sessionTask = new SessionTaskController(document.getElementById('session-task-mount'), {
+      onWatchSession: (payload) => this.watchSession(payload),
+      onIssueTask: (title, priority) => this.issueTask(title, priority),
+      onUpdateTask: (payload) => this.updateIssuedTask(payload)
+    });
+
     // 2. Decision Center
     this.decisions = new DecisionCenter(document.getElementById('decision-mount'), (responsePayload) => {
       this.sendDecisionResponse(responsePayload);
     });
 
-    // 3. PC Checklist
+    // 3. PC Control & Task Orchestrator
     this.pcChecklist = new PCChecklistManager(
       document.getElementById('pc-checklist-mount'),
-      (id) => this.togglePcItem(id),
-      (title, category) => this.addPcItem(title, category)
+      {
+        onToggleItem: (id) => this.togglePcItem(id),
+        onAddItem: (title, category) => this.addPcItem(title, category),
+        onExecuteTask: (taskId, command, title) => this.executePcTask(taskId, command, title),
+        onQueueTask: (title, command, priority) => this.queuePcTask(title, command, priority),
+        onRunNextQueueItem: () => this.runNextQueueItem(),
+        onDeleteTask: (taskId) => this.deleteQueueTask(taskId),
+        onKillProcess: (pid) => this.killPcProcess(pid),
+        onRefreshSystem: () => this.fetchSystemMetrics()
+      }
     );
 
     // 4. Emergency Kill-Switch
@@ -163,10 +179,10 @@ class AntigravCompanionApp {
   setConnected(isConnected) {
     if (isConnected) {
       this.connectionDot.classList.remove('offline');
-      this.connectionLabel.textContent = 'Connected to PC';
+      this.connectionLabel.textContent = 'ONLINE';
     } else {
       this.connectionDot.classList.add('offline');
-      this.connectionLabel.textContent = 'Connecting...';
+      this.connectionLabel.textContent = 'CONNECTING';
     }
   }
 
@@ -179,14 +195,19 @@ class AntigravCompanionApp {
     if (this.mascotStatusText) this.mascotStatusText.textContent = state.statusMessage || 'Operating...';
     if (this.mascotThoughtText) this.mascotThoughtText.textContent = state.currentThought || 'Reflecting...';
 
+    // 1b. Session Watcher & Task Dispatcher update
+    if (this.sessionTask) {
+      this.sessionTask.update(state);
+    }
+
     // 2. Decision update
     this.decisions.setDecision(state.pendingDecision);
 
-    // 3. PC checklist update
-    this.pcChecklist.setItems(state.pcChecklist || []);
+    // 3. PC Control & Task Orchestrator update
+    this.pcChecklist.setData(state);
     const pendingCount = this.pcChecklist.getPendingCount();
     if (this.topPcBadgeText) {
-      this.topPcBadgeText.textContent = pendingCount > 0 ? `PC Tasks (${pendingCount})` : 'Desk Clear ☕';
+      this.topPcBadgeText.textContent = pendingCount > 0 ? `PC Control (${pendingCount})` : 'PC Ready ✨';
     }
     if (this.topPcBadge) {
       this.topPcBadge.classList.toggle('has-tasks', pendingCount > 0);
@@ -214,6 +235,42 @@ class AntigravCompanionApp {
     }
   }
 
+  async watchSession(payload) {
+    try {
+      await fetch('/api/sessions/watch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      console.error('Failed to switch watched session:', e);
+    }
+  }
+
+  async issueTask(title, priority = 'normal') {
+    try {
+      await fetch('/api/tasks/issue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, priority })
+      });
+    } catch (e) {
+      console.error('Failed to issue task:', e);
+    }
+  }
+
+  async updateIssuedTask(payload) {
+    try {
+      await fetch('/api/tasks/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      console.error('Failed to update task:', e);
+    }
+  }
+
   async togglePcItem(id) {
     try {
       await fetch('/api/pc-checklist/toggle', {
@@ -235,6 +292,78 @@ class AntigravCompanionApp {
       });
     } catch (e) {
       console.error('Failed to add PC task:', e);
+    }
+  }
+
+  async executePcTask(taskId, command, title) {
+    try {
+      await fetch('/api/pc/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ taskId, command, title })
+      });
+    } catch (e) {
+      console.error('Failed to execute PC task:', e);
+    }
+  }
+
+  async queuePcTask(title, command, priority = 'normal') {
+    try {
+      await fetch('/api/pc/queue/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, command, priority })
+      });
+    } catch (e) {
+      console.error('Failed to queue PC task:', e);
+    }
+  }
+
+  async runNextQueueItem() {
+    try {
+      await fetch('/api/pc/queue/run-next', { method: 'POST' });
+    } catch (e) {
+      console.error('Failed to run next queue item:', e);
+    }
+  }
+
+  async deleteQueueTask(id) {
+    try {
+      await fetch('/api/pc/queue/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+    } catch (e) {
+      console.error('Failed to delete queue task:', e);
+    }
+  }
+
+  async killPcProcess(pid) {
+    try {
+      await fetch('/api/pc/kill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pid })
+      });
+    } catch (e) {
+      console.error('Failed to kill PC process:', e);
+    }
+  }
+
+  async fetchSystemMetrics() {
+    try {
+      const res = await fetch('/api/pc/system');
+      const data = await res.json();
+      if (data.success && this.pcChecklist) {
+        this.pcChecklist.setData({
+          pcSystemMetrics: data.metrics,
+          activeDevProcesses: data.processes,
+          currentRunningTask: data.currentRunning
+        });
+      }
+    } catch (e) {
+      console.error('Failed to fetch PC system metrics:', e);
     }
   }
 
